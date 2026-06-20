@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select District - Weather App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .outer-container {
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 9 / 16;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .phone-frame {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099ff 50%, #6b5bff 100%);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            padding: 20px 15px;
+            background: rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 12px;
+            opacity: 0.85;
+            letter-spacing: 0.5px;
+        }
+
+        .scrollable-container {
+            flex: 1;
+            overflow-y: scroll;
+            overflow-x: hidden;
+            padding: 15px;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        .scrollable-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scrollable-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .scrollable-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .scrollable-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .districts-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .district-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 16px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+            touch-action: manipulation;
+        }
+
+        .district-card:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            border-color: white;
+        }
+
+        .district-card:active {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+            margin: 10px 15px;
+            backdrop-filter: blur(10px);
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
+        .back-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Smooth scrolling animation */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .district-card {
+            animation: slideIn 0.3s ease forwards;
+        }
+
+        .district-card:nth-child(1) { animation-delay: 0s; }
+        .district-card:nth-child(2) { animation-delay: 0.05s; }
+        .district-card:nth-child(3) { animation-delay: 0.1s; }
+        .district-card:nth-child(4) { animation-delay: 0.15s; }
+        .district-card:nth-child(5) { animation-delay: 0.2s; }
+        .district-card:nth-child(6) { animation-delay: 0.25s; }
+
+        @media (max-height: 700px) {
+            .header h1 {
+                font-size: 18px;
+                margin-bottom: 3px;
+            }
+
+            .header p {
+                font-size: 11px;
+            }
+
+            .header {
+                padding: 15px 12px;
+            }
+
+            .scrollable-container {
+                padding: 12px;
+            }
+
+            .districts-grid {
+                gap: 10px;
+            }
+
+            .district-card {
+                padding: 12px 8px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="outer-container">
+        <div class="phone-frame">
+            <div class="header">
+                <h1>🌦️ Select District</h1>
+                <p>Choose a Maharashtra district</p>
+            </div>
+
+            <div class="scrollable-container">
+                <div class="districts-grid" id="districtsGrid"></div>
+            </div>
+
+            <a href="index.html" class="back-btn">← Back to Weather</a>
+        </div>
+    </div>
+
+    <script>
+        const districts = [
+            'Ahmednagar', 'Akola', 'Amravati', 'Aurangabad', 'Beed', 'Bid', 'Bhandara',
+            'Buldhana', 'Chandrapur', 'Dhule', 'Gadchiroli', 'Gondia', 'Hingoli',
+            'Jalgaon', 'Jalna', 'Kolhapur', 'Latur', 'Mumbai', 'Nagpur', 'Nanded',
+            'Nandurbar', 'Nashik', 'Palghar', 'Parbhani', 'Pune', 'Raigad', 'Ratnagiri',
+            'Sangli', 'Satara', 'Sindhudurg', 'Solapur', 'Thane', 'Usmanabad',
+            'Wardha', 'Washim', 'Yavatmal'
+        ];
+
+        const grid = document.getElementById('districtsGrid');
+
+        districts.forEach(district => {
+            const card = document.createElement('div');
+            card.className = 'district-card';
+            card.textContent = district;
+            card.addEventListener('click', () => {
+                localStorage.setItem('selectedDistrict', district);
+                window.location.href = 'index.html';
+            });
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>

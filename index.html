@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="weather-app">
+            <!-- Header with + Button -->
+            <div class="header-bar">
+                <button id="addCityBtn" class="add-city-btn" title="Change District">+</button>
+                <h2 id="currentDistrictLabel" class="district-label">Select a District</h2>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-section">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Quick search..."
+                >
+                <button id="searchBtn" class="search-btn">🔍</button>
+            </div>
+
+            <!-- Current Weather -->
+            <div class="current-weather">
+                <div class="location-time">
+                    <h1 id="location" class="location">Pune</h1>
+                    <p id="date" class="date">Today</p>
+                </div>
+
+                <div class="weather-main">
+                    <div class="temperature-section">
+                        <span id="temperature" class="temperature">23°</span>
+                        <span id="weatherType" class="weather-type">Broken Clouds</span>
+                    </div>
+                    <div class="weather-icon">
+                        <svg id="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Cloud with sun icon -->
+                            <circle cx="35" cy="30" r="15" fill="#FFD700" opacity="0.8"/>
+                            <path d="M 25 45 Q 25 55 35 55 L 65 55 Q 75 55 75 45 Q 75 38 70 35 Q 68 25 55 25 Q 48 15 35 15 Q 20 15 15 25 Q 10 30 10 40 Q 10 50 20 55 Z" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail">
+                        <span class="detail-label">Humidity</span>
+                        <span id="humidity" class="detail-value">65%</span>
+                    </div>
+                    <div class="detail">
+                        <span class="detail-label">Wind Speed</span>
+                        <span id="windSpeed" class="detail-value">12 km/h</span>
+                    </div>
+                    <div class="detail">
+                        <span class="detail-label">Pressure</span>
+                        <span id="pressure" class="detail-value">1013 mb</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5-Day Forecast -->
+            <div class="forecast-section">
+                <h2 class="forecast-title">5-Day Forecast</h2>
+                <div class="forecast-container" id="forecastContainer">
+                    <!-- Forecast cards will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
